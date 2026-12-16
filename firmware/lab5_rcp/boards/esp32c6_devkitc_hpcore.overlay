@@ -27,3 +27,12 @@
 	pinctrl-0 = <&uart1_rcp>;
 	pinctrl-names = "default";
 };
+
+/* The RCP's C6 module has 4 MB of flash. The DevKitC board DTS assumes an
+ * 8 MB module, which makes the ESP boot probe fail on this hardware.
+ * The board's partition layout already fits in 4 MB.
+ */
+&flash0 {
+	reg = <0x0 DT_SIZE_M(4)>;
+	ranges = <0x0 0x0 DT_SIZE_M(4)>;
+};

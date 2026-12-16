@@ -15,4 +15,14 @@ config LAB_WIFI_PSK
 # the style above. Guide section 1 gives the values and explains why the node now
 # needs an address that the HTTP lab did not.
 
+  
+config LAB_BROKER_ADDR
+    string "MQTT broker address"
+    default "192.168.1.50"
+
+config LAB_BROKER_PORT
+    int "MQTT broker port"
+    default 1883
+
+
 source "Kconfig.zephyr"

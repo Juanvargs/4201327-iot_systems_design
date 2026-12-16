@@ -188,9 +188,17 @@ class HostSource:
 
         self.ctx = await Context.create_client_context()
         await self.get_valve()
+        asyncio.create_task(self.refresh_valve())
         while True:
             await self.observe_once()
             await asyncio.sleep(10)  # the 5.03 Max-Age (Lab 4): retry after it
+
+    async def refresh_valve(self):
+        # /act/valve has GET and PUT but no Observe support. Refresh it so
+        # changes made by client C also appear in this dashboard.
+        while True:
+            await asyncio.sleep(2)
+            await self.get_valve()
 
     async def observe_once(self):
         from aiocoap import GET, Message
@@ -332,9 +340,10 @@ HTML_TEMPLATE = """
     <p class="status">Resource: <span class="badge">{{ resource }}</span> Content-Format: <span class="badge">{{ content_format }} (application/cbor)</span></p>
 
     <div class="proto-note">
-        <strong>Protocol:</strong> Unlike the HTTP and MQTT dashboards, nothing polls the node
-        and there is no broker. The node <em>pushes</em> a 6-byte CBOR payload to its observers
-        (CoAP Observe, RFC 7641) when the temperature moves. Path: {{ describe }}.
+        <strong>Protocol:</strong> The node <em>pushes</em> a 6-byte CBOR temperature payload
+        to its observers (CoAP Observe, RFC 7641). Valve state is refreshed with CoAP GET
+        so changes made by another client also appear here. There is no broker.
+        Path: {{ describe }}.
     </div>
 
     <div class="card">

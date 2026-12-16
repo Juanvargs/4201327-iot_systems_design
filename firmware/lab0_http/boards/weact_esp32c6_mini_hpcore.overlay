@@ -1,0 +1,14 @@
+/ {
+  	chosen {
+  		zephyr,console = &usb_serial;
+  		zephyr,shell-uart = &usb_serial;
+  	};
+
+  	aliases {
+  		led-strip = &rgb_led;
+  	};
+  };
+
+  &usb_serial {
+  	status = "okay";
+};
